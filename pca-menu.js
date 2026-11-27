@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   if (!document.getElementById("pca-menu")) {
     const wrap = document.createElement("div");
     wrap.innerHTML = `
@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <a href="my-cart.html">My Cart</a>
           </nav>
         </div>
+         <a class="pca-menu-owner" id="return-owner" href="principal-desk.html" hidden>RETURN TO OWNER DESK</a>
         <a class="pca-menu-logout" href="index.html" id="menu-signout">LOG OUT</a>
       </aside>
       <div class="pca-logout-overlay" id="logout-overlay">
@@ -98,5 +99,19 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("logout-confirm")?.addEventListener("click", async () => {
     if (window.supabaseClient) await window.supabaseClient.auth.signOut();
     window.location.href = "index.html";
+      const ownerEmail = "annickmasson85@gmail.com";
+  const returnOwner = document.getElementById("return-owner");
+  const supabase = window.supabaseClient;
+  if (returnOwner && supabase) {
+    const sessionRes = await supabase.auth.getSession();
+    const session = sessionRes.data && sessionRes.data.session;
+    if (session) {
+      const userRes = await supabase.auth.getUser();
+      const user = (userRes.data && userRes.data.user) || session.user || {};
+      const meta = user.user_metadata || {};
+      const email = String(user.email || "").toLowerCase();
+      if (meta.role === "owner" || email === ownerEmail) returnOwner.hidden = false;
+    }
+  }
   });
 });

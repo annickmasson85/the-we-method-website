@@ -175,3 +175,17 @@ body.logout-open .pca-logout-overlay {
   height: 1.5px;
   margin: 0;
 }
+.pca-menu-owner {
+  display: block;
+  margin: 0 0 14px;
+  padding: 12px 10px;
+  border: 1px solid rgba(201, 162, 77, 0.7);
+  color: #e8d09f;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.pca-menu-owner[hidden] {
+  display: none;
+}
