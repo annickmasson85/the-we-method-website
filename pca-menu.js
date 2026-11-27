@@ -99,7 +99,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("logout-confirm")?.addEventListener("click", async () => {
     if (window.supabaseClient) await window.supabaseClient.auth.signOut();
     window.location.href = "index.html";
-      const ownerEmail = "annickmasson85@gmail.com";
+  });
+
+  const ownerEmail = "annickmasson85@gmail.com";
   const returnOwner = document.getElementById("return-owner");
   const supabase = window.supabaseClient;
   if (returnOwner && supabase) {
@@ -113,5 +115,4 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (meta.role === "owner" || email === ownerEmail) returnOwner.hidden = false;
     }
   }
-  });
 });
