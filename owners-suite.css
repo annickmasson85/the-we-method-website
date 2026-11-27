@@ -123,3 +123,96 @@
   text-align: center;
   text-transform: uppercase;
 }
+body .side-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 22px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(215, 188, 120, 0.08), transparent 42%),
+    #080705;
+}
+
+body .side-menu .menu-top {
+  display: block;
+  position: relative;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  font-size: 0;
+}
+
+body .side-menu .menu-top span {
+  display: block;
+  font-size: 0;
+  letter-spacing: 0;
+}
+
+body .side-menu .menu-top span::before {
+  content: "TWM";
+  display: block;
+  color: #e1b35c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 46px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+body .side-menu .menu-top span::after {
+  content: "OWNER DESK";
+  display: block;
+  margin-top: 8px;
+  color: #c9a24d;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+}
+
+body .side-menu .menu-close {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 28px;
+}
+
+body .side-menu .menu-label {
+  margin: 18px 0 6px;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+}
+
+body .side-menu > a,
+body .side-menu > button:not(.menu-close) {
+  padding: 13px 10px;
+  border-bottom: 1px solid rgba(200, 148, 59, 0.22);
+  color: #f3ead8;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+body .side-menu > a.is-active {
+  border-left: 0;
+  border-bottom-color: transparent;
+  padding-left: 14px;
+  background: linear-gradient(90deg, rgba(200, 148, 59, 0.22), rgba(200, 148, 59, 0.06));
+  box-shadow: inset 3px 0 0 #c9a24d;
+}
+
+body #desk-signout {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  padding: 18px 8px 4px;
+  border-bottom: 0;
+  background: #080705;
+  color: #c9a24d;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-align: center;
+  text-transform: uppercase;
+}
